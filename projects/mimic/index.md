@@ -4,7 +4,7 @@ description: A robot arm and hand that copy my own movements, watched through a 
 status: ongoing
 started: 2026
 updated: October 15, 2026
-draft: false
+draft: true
 ---
 
 ![My hand and the tracking (translation and rotation in 3D, as well as hand aperture)](mimic_20261015_235319.mov){.loop}

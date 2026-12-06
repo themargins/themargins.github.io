@@ -4,7 +4,7 @@ description: A Telegram bot that asks me what I've been doing every so often, re
 status: ongoing
 started: August 2026
 updated: October 17, 2026
-draft: false
+draft: true
 ---
 
 In Norse mythology, Odin keeps two ravens, Huginn and Muninn: *thought* and *memory*. Every morning they fly out over the world, and every evening they come back and tell him what they saw.
