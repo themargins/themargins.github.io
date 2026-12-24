@@ -545,6 +545,17 @@ button.song-art:focus-visible .song-play,
 
 .projects li { padding: 0.8rem 0; }
 
+/* Code blocks: scroll sideways on narrow screens instead of stretching the page */
+
+.prose pre {
+  margin: 1.75rem 0;
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  border-left: 1px solid var(--hairline);
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
 /* Drafting aids: ::: todo boxes and [text]{.tbd}, for things still to fill in */
 
 .todo {

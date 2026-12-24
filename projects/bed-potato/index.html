@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bed Potato | The Margins</title>
+  <meta name="description" content="An app that notices when you’ve been lying in bed on your phone, and gently suggests getting up. The potato rots so you don’t have to.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav">
+      <a class="brand" href="/">The Margins</a>
+      <div class="nav-links">
+        <a href="/writing/">Writing</a>
+        <a href="/projects/">Projects</a>
+        <a href="/art/">Gallery</a>
+      </div>
+    </nav>
+
+    <main>
+      <article class="prose project">
+        <header>
+          <h1 class="post-title">Bed Potato</h1>
+          <p class="post-dek">An app that notices when you’ve been lying in bed on your phone, and gently suggests getting up. The potato rots so you don’t have to.</p>
+          <p class="post-meta">Ongoing · Started December 2026 · Updated Dec 25, 2026</p>
+        </header>
+
+<p>You know the kind of morning. You wake up, reach for your phone, and some time later you’re still there, in the same position, holding the same phone. The internet calls it <em>bed rot</em>.</p><p><strong>Bed Potato</strong> is an anti-bed-rot app. The idea is that your phone notices you’re lying in bed with it, and says something.</p><ul><li><strong>What:</strong> a phone app that can tell lying in bed from sitting up, and sends a gentle prompt when you’ve been down too long.</li><li><strong>Why:</strong> to help people get out of bed rot, starting with noticing they’re in it.</li><li><strong>How:</strong> the phone already knows which way is down. How you hold it says a lot about how you’re lying.</li></ul><h2 id="the-potato">The potato</h2><p>The app will have a potato in it. It starts out pristine and happy. As you lie there it sprouts, then bruises, then rots.</p><p>It’s a nudge, not a lock. Bed Potato won’t block your apps or shut your phone. You can always ignore a potato. You just have to watch what happens to it.</p><h2 id="can-a-phone-tell-youre-in-bed">Can a phone tell you’re in bed?</h2><p>Everything depends on this question, so I’m starting here, before drawing a single potato.</p><p>A phone can sense the direction of gravity. Lie on your back with it above your face, and the screen points at the floor. Lie on your side, and the phone usually turns with you. Sit up, and it leans back in your hand. Put it on a table, and it lies flat.</p><p>That gives a simple first guess: <strong>on your back, on your side, upright</strong> or <strong>flat.</strong> It has obvious holes. Someone sitting up and watching a video in landscape looks a lot like someone lying on their side. And a slouch on the couch could look like almost anything.</p><p>So the first version isn’t the app at all. It’s a logger. I tell it what I’m really doing (in bed on my back, in bed on my side, slouched on the couch, sitting, standing, or phone down), then use my phone as usual while it records how the phone is held, about twice a second. Then I can compare its guesses with the truth, and see whether the idea holds up.</p><h2 id="staying-awake-in-the-background">Staying awake in the background</h2><p>The app has to notice you while you’re using <em>other</em> apps, and an iPhone doesn’t like that. Leave an app and iOS soon puts it to sleep, motion readings included.</p><p>The logger gets around this by keeping a location session open, which lets it stay awake. It ignores the locations and never stores them. It also shows the longest gap between two readings, so if iOS does pause it, I’ll know.</p><p>That’s fine for an experiment on my own phone. Whether it’s right for an app other people use is an open question, and one reason the finished thing might end up on Android.</p><h2 id="privacy">Privacy</h2><p>An app that knows when you’re in bed had better keep it to itself. Recordings stay on the phone, and nothing leaves it unless you share a file yourself.</p><h2 id="whats-next">What’s next</h2><ul><li>Record enough real mornings to know whether the guess is any good.</li><li>Tune it, especially for the couch.</li><li>Decide between iPhone and Android.</li><li>Draw the potato, in all its stages.</li></ul><h2 id="stack">Stack</h2><p>Swift and SwiftUI, with Core Motion for the readings and Core Location to stay awake.</p><h2 id="updates">Updates</h2><p><strong>Dec 25, 2026.</strong> Started this page.</p>
+      </article>
+      <p class="back"><a href="/projects/">All projects</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 The Margins · Write me <a href="mailto:hereinthemargins@gmail.com">hereinthemargins@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
