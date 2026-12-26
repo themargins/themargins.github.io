@@ -575,9 +575,72 @@ button.song-art:focus-visible .song-play,
 
 .gallery { margin-top: 1rem; }
 
+.gallery-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.5rem;
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.gallery-group { margin: 6rem 0 0; scroll-margin-top: 2rem; }
+
+.gallery-nav + .gallery-group { margin-top: 4rem; }
+
+.gallery-group h2 { margin-top: 0; }
+
+.group-pieces { position: relative; margin-top: 3rem; }
+
+.group-label { display: none; }
+
+/* One at a time, with room around each */
+.single .plate { margin-bottom: 9rem; }
+
+/* Two side by side at the same height; --ratio is a picture's width / height */
+.pair { margin-bottom: 4rem; }
+
+@media (min-width: 40rem) {
+  .pairs .group-pieces, .wide .group-pieces {
+    width: min(49rem, 50vw + 15rem); /* past the text on the right, never over the margin rule */
+  }
+
+  .pair {
+    display: flex;
+    gap: 2rem;
+    max-width: calc(var(--total) * 34rem + 2rem);
+  }
+
+  .pair .plate { flex: var(--ratio, 1) 1 0; min-width: 0; margin: 0; }
+
+  .pair .plate img { width: 100%; max-height: none; }
+
+  .pair .plate:only-child { flex: none; width: 50%; }
+}
+
+/* The group's name keeps you company in the margin */
+@media (min-width: 76rem) {
+  .group-label {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -14.5rem;
+    width: 12rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    font-style: italic;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .group-label span { position: sticky; top: 2.5rem; display: block; }
+}
+
 .plate { margin: 0 0 4rem; }
 
 .plate a { display: block; }
+
+.plate figcaption a { display: inline; }
 
 .plate img {
   display: block;

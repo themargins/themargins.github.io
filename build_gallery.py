@@ -6,8 +6,10 @@ Naming:   2026-10-07-morning-light.jpg  ->  "Morning light", Oct 7, 2026
 Order:    newest upload first. art/uploaded.txt remembers the order pieces were
           added (oldest at the top); `make` appends new ones itself. Move a line
           there to change where a piece sits.
+Groups:   art/groups.txt gathers pieces under a heading with a short introduction.
 Caption:  an optional text file with the same name, e.g.
-          2026-10-07-morning-light.txt. Blank lines start a new paragraph.
+          2026-10-07-morning-light.txt. Blank lines start a new paragraph;
+          [links](https://...) work.
 Phone photos: a .heic file is converted to a .jpg of the same name
           (2000px on the long side, GPS location removed). The .heic itself
           is kept out of git, so only the .jpg is published.
@@ -29,6 +31,7 @@ START, END = "<!-- gallery:start -->", "<!-- gallery:end -->"
 IMAGES = Path("art/images")
 PAGE = Path("art/index.html")
 UPLOADED = Path("art/uploaded.txt")
+GROUPS = Path("art/groups.txt")
 WEB_TYPES = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif"}
 BIG_FILE = 1_500_000  # bytes; warn above this
 
@@ -88,12 +91,44 @@ def nice_title(slug):
     return words[:1].upper() + words[1:] if words else ""
 
 
+def with_links(text):
+    """Escape a caption, keeping [text](url) links."""
+    out, last = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\(([^)\s]+)\)", text):
+        out.append(html.escape(text[last:m.start()]))
+        out.append(f'<a href="{html.escape(m.group(2), quote=True)}">{html.escape(m.group(1))}</a>')
+        last = m.end()
+    out.append(html.escape(text[last:]))
+    return "".join(out)
+
+
 def caption_html(path):
-    if not path.exists():
-        return ""
-    text = path.read_text(encoding="utf-8").strip()
+    return paragraphs(path.read_text(encoding="utf-8")) if path.exists() else ""
+
+
+def paragraphs(text):
+    text = text.strip()
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    return "".join(f"<p>{html.escape(' '.join(p.split()))}</p>" for p in paras)
+    return "".join(f"<p>{with_links(' '.join(p.split()))}</p>" for p in paras)
+
+
+def read_groups():
+    """[{title, layout, intro, names}] from art/groups.txt."""
+    groups = []
+    if not GROUPS.exists():
+        return groups
+    for line in GROUPS.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            groups.append({"title": line[3:].strip(), "layout": "single", "intro": "", "names": []})
+        elif not groups:
+            continue
+        elif line.startswith("- "):
+            groups[-1]["names"].append(line[2:].strip())
+        elif line.startswith("layout:"):
+            groups[-1]["layout"] = line.split(":", 1)[1].strip()
+        else:
+            groups[-1]["intro"] += line + "\n"
+    return groups
 
 
 if IMAGES.exists():
@@ -151,10 +186,11 @@ if new:
 rank = {name: i for i, name in enumerate(listed)}
 ordered = sorted(plates, key=lambda p: rank.get(p[1].name, len(rank)), reverse=True)
 
-blocks = []
-for date, path, title, dims, caption in ordered:
+def figure(plate):
+    date, path, title, dims, caption = plate
     src = "/" + path.as_posix()
     size = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+    ratio = f' style="--ratio: {dims[0] / dims[1]:.3f}"' if dims else ""
     alt = html.escape(title or "Untitled", quote=True)
     meta = []
     if title:
@@ -163,12 +199,55 @@ for date, path, title, dims, caption in ordered:
         meta.append(f'<time datetime="{date:%Y-%m-%d}">{date:%b} {date.day}, {date.year}</time>')
     head = f'<div class="plate-head">{"".join(meta)}</div>' if meta else ""
     figcaption = f"\n            <figcaption>{head}{caption}</figcaption>" if (head or caption) else ""
+    return (f'          <figure class="plate" id="{html.escape(path.stem, quote=True)}"{ratio}>\n'
+            f'            <a href="{src}"><img src="{src}" alt="{alt}"{size} loading="lazy" decoding="async"></a>'
+            f"{figcaption}\n"
+            f"          </figure>")
+
+
+def in_pairs(pieces):
+    rows = []
+    for i in range(0, len(pieces), 2):
+        row = pieces[i:i + 2]
+        total = sum(p[3][0] / p[3][1] if p[3] else 1 for p in row)
+        rows.append(f'          <div class="pair" style="--total: {total:.3f}">\n'
+                    + "\n".join(figure(p) for p in row) + "\n          </div>")
+    return rows
+
+
+# Pieces go under their group in art/groups.txt; "*" takes all the others, newest
+# first. Without a "*" group, the others come first, above the headings.
+groups = read_groups()
+by_name = {p[1].name: p for p in plates}
+listed_names = {n for g in groups for n in g["names"]}
+others = [p for p in ordered if p[1].name not in listed_names]
+
+blocks, links = [], []
+if "*" not in listed_names:
+    blocks += [figure(p) for p in others]
+for g in groups:
+    pieces = []
+    for name in g["names"]:
+        if name == "*":
+            pieces += others
+        elif name in by_name:
+            pieces.append(by_name[name])
+        else:
+            print(f"note: art/groups.txt lists {name}, which isn't in {IMAGES}/", file=sys.stderr)
+    if not pieces:
+        continue
+    gid = re.sub(r"[^a-z0-9]+", "-", g["title"].lower()).strip("-")
+    name = html.escape(g["title"])
+    links.append(f'<a href="#{gid}">{name}</a>')
+    rows = in_pairs(pieces) if g["layout"] == "pairs" else [figure(p) for p in pieces]
     blocks.append(
-        f'          <figure class="plate" id="{html.escape(path.stem, quote=True)}">\n'
-        f'            <a href="{src}"><img src="{src}" alt="{alt}"{size} loading="lazy" decoding="async"></a>'
-        f"{figcaption}\n"
-        f"          </figure>"
-    )
+        f'          <section class="gallery-group {html.escape(g["layout"], quote=True)}" id="{gid}">\n'
+        f"          <h2>{name}</h2>{paragraphs(g['intro'])}\n"
+        f'          <div class="group-pieces">\n'
+        f'          <div class="group-label" aria-hidden="true"><span>{name}</span></div>\n'
+        + "\n".join(rows) + "\n          </div>\n          </section>")
+if len(links) > 1:
+    blocks.insert(0, '          <nav class="gallery-nav" aria-label="Gallery sections">' + "".join(links) + "</nav>")
 
 body = "\n".join(blocks) if blocks else '          <p class="empty">Nothing here yet.</p>'
 
@@ -178,4 +257,4 @@ if START not in page or END not in page:
 before, rest = page.split(START, 1)
 _, after = rest.split(END, 1)
 PAGE.write_text(f"{before}{START}\n{body}\n          {END}{after}", encoding="utf-8")
-print(f"{PAGE}: {len(blocks)} images")
+print(f"{PAGE}: {len(plates)} images")

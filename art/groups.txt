@@ -1,0 +1,54 @@
+# Groups on the Gallery page, in the order they appear.
+# "## " starts a group. Then, optionally:
+#   layout: single   one piece at a time, with space around it
+#   layout: pairs    two side by side, in the order listed
+#   layout: wide     one at a time, wider than the text
+# The text under that is the group's introduction (a blank line starts a new
+# paragraph, [links](https://...) work). Each "- " is a piece, in order.
+# "- *" means every piece not listed in another group, newest first, so new
+# uploads land there by themselves.
+
+## A Brush the Size of a People
+layout: single
+
+I visited Yemen around 2011. My family is from there, and I lived there for part of my childhood. When I came back to the US, the news was painting the Arab Spring with a brush the size of a people, and nowhere in it could you find a person.
+
+From far enough away, a crowd is just a mob, and the emotion of a mob is terrifying. At what point does a mob become a revolution? I don't know, but I know the emotion of one person is easier to recognize. So I started singling people out of protest photos and news footage, and taking away everything around them.
+
+- Before_the_Voice_Breaks.jpg
+- Louder_Than_Their_Years.jpg
+- Inheritance.jpg
+- What_a_Flag_Is_Made_Of.jpg
+- If_the_People_Will_to_Live.jpg
+- Next_of_Kin.jpg
+- Lullaby.jpg
+- Hold_On_I.jpg
+- Hold_On_II.jpg
+- Swaddled.jpg
+- Clear_Skies.jpg
+- Meanwhile,_in_America.jpg
+
+## Experiments
+layout: pairs
+
+One-offs, each an excuse to try a different medium.
+
+- Sit_Still.jpg
+- On_Reflection.jpg
+- Miles.jpg
+- Memento_Mori.jpg
+- A_Forest,_Folded.jpg
+- Pretty_Little_Things.jpg
+- Parliament_of_One.jpg
+- Three_Suns.jpg
+- Resonance.jpg
+- Lost_in_Thought.jpg
+- Sustain.jpg
+- Last_Set.jpg
+- For_Safekeeping.jpg
+- You_Stink_Like_Beautiful_Flowers.jpg
+
+## Photographs
+layout: wide
+
+- *

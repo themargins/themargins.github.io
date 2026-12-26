@@ -17,7 +17,7 @@ Then a whisper, softer than dawn's breath, rose from within me: *You are neither
 
 And so, I turned inward and found a lantern unlit. With hands that once sought approval, I kindled its wick. With breath that once carried the weight of the world, I fed its glow. And as it burned, it did not scorch, nor did it blind, it simply shone.
 
-I walked again, but not upon the path of many. My feet traced no road, yet each step was firm. And those who passed did not follow, nor did they turn away, but watched, and some too lit their own lanterns, until the night was no longer dark, but alive with a quiet constellation of souls.
+I walked again, but not upon the path of many. My feet traced no road, yet each step was firm. And those who passed did not follow, nor did they turn away, but watched, and some too lit their own lanterns, until the night was no longer dark, but alive with a quiet constellation of souls.<span class="marginnote">I owe this image to Pixar's *Soul*, and its desert of lost souls.</span>
 
 For the way is not to be found in another's longing. The way is the light you bear, the fire you tend, not to consume, but to guide, not to burn, but to warm. Walk not in the footsteps of ghosts, nor in the shadows of giants, but in the steady glow of your own becoming.
 

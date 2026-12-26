@@ -73,11 +73,16 @@ Inside a paragraph, write `<span class="marginnote">A side remark.</span>`. On w
    The date is optional; it's shown under the title.
 2. Optional caption: a text file with the same name,
    `2026-10-07-morning-light.txt`. A blank line starts a new paragraph.
+   `[links](https://...)` work there.
 3. Run `make`.
 
 The Gallery shows pieces newest upload first. `art/uploaded.txt` remembers the order
 they were added (`make` adds new ones itself); move a line there to change where a
 piece sits.
+
+`art/groups.txt` arranges the page into groups, each with a heading, a short
+introduction and a layout. New pieces go under Photographs by themselves; to put
+one somewhere else, add its file name to that group.
 
 Use .jpg, .png, .gif or .webp. Photos straight from an iPhone (.heic) are fine:
 `make` turns each one into a .jpg of the same name, 2000px on the long side, with

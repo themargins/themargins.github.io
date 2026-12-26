@@ -16,3 +16,6 @@
 *.M4V
 *.part.mp4
 __pycache__/
+
+# Art waiting on a decision; not published
+art/unpublished/
