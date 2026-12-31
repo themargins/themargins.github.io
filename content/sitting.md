@@ -3,7 +3,6 @@ title: Sitting
 description: On a line from a Cat Stevens song, ten Zen bulls, and ending up where you started.
 date: December 30, 2026
 category: Essay
-draft: true
 ---
 
 In "[Sitting](https://open.spotify.com/track/28ZgIkZVWWPWkyPH7cmcBT)," Cat Stevens calls life a maze of doors and says "they all open from the side you're on."

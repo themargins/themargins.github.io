@@ -38,6 +38,16 @@ The logger gets around this by keeping a location session open, which lets it st
 
 That's fine for an experiment on my own phone. Whether it's right for an app other people use is an open question, and one reason the finished thing might end up on Android.
 
+## More active than rotting
+
+Noticing is only half of it. An app that counts your time in bed can tell you how the morning went, but it leaves you nothing to do about it. The minutes only go up.
+
+So bed rot needed something to push back against it, and the plainest thing is walking. It's what getting up turns into. The potato already worked this way: take it for a short walk and it starts to recover.
+
+The day can work like that too. Put the steps next to the time in bed, and see which one is ahead. The goal isn't to never lie in bed on your phone. It's to be **more active than rotting**. A slow morning doesn't ruin the day. It just gives you something to walk off.
+
+To compare the two, the app needs an exchange rate. For now, a minute in bed takes 50 steps to balance. That's a starting guess, not science, and you can change it.
+
 ## From logger to potato
 
 The logger has since grown into something closer to the app. Here are four versions of it, side by side.
@@ -46,8 +56,8 @@ The logger has since grown into something closer to the app. Here are four versi
 
 - **Version 3** has a potato, an emoji for now. Stay in bed on your phone and it starts to sprout, and the app sends a nudge. The logger's buttons are still there underneath.
 - **Version 5** counts the time. It shows how long you've been in bed on your phone today, your daily average, and a chart of the last seven days. By now there's also an "I'm not in bed" button, for when it guesses wrong.
-- **Version 9** adds the other side: your steps, with a daily target, charted against the time in bed.
-- **Version 12** puts the two next to each other and asks one question: were you more active than rotting? Each minute in bed counts as 50 steps, unless you change it, so the taller bar wins the day. A check mark means you reached your step target. If rotting is ahead today, a light block shows how many steps it would take to catch up.
+- **Version 9** brings in the steps, with a daily target, charted against the time in bed.
+- **Version 12** puts the two side by side on the same scale, so the taller bar wins the day. A check mark means you reached your step target. If rotting is ahead today, a light block shows how many steps it would take to catch up.
 
 ## Privacy
 
@@ -66,6 +76,6 @@ Swift and SwiftUI, with Core Motion for the readings and Core Location to stay a
 
 ## Updates
 
-**Dec 31, 2026.** Added the progression from version 3 to version 12.
+**Dec 31, 2026.** Added the idea behind the steps, and the progression from version 3 to version 12.
 
 **Dec 25, 2026.** Started this page.

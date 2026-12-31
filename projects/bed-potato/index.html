@@ -48,6 +48,11 @@
 <p>The app has to notice you while you’re using <em>other</em> apps, and an iPhone doesn’t like that. Leave an app and iOS soon puts it to sleep, motion readings included.</p>
 <p>The logger gets around this by keeping a location session open, which lets it stay awake. It ignores the locations and never stores them. It also shows the longest gap between two readings, so if iOS does pause it, I’ll know.</p>
 <p>That’s fine for an experiment on my own phone. Whether it’s right for an app other people use is an open question, and one reason the finished thing might end up on Android.</p>
+<h2 id="more-active-than-rotting">More active than rotting</h2>
+<p>Noticing is only half of it. An app that counts your time in bed can tell you how the morning went, but it leaves you nothing to do about it. The minutes only go up.</p>
+<p>So bed rot needed something to push back against it, and the plainest thing is walking. It’s what getting up turns into. The potato already worked this way: take it for a short walk and it starts to recover.</p>
+<p>The day can work like that too. Put the steps next to the time in bed, and see which one is ahead. The goal isn’t to never lie in bed on your phone. It’s to be <strong>more active than rotting</strong>. A slow morning doesn’t ruin the day. It just gives you something to walk off.</p>
+<p>To compare the two, the app needs an exchange rate. For now, a minute in bed takes 50 steps to balance. That’s a starting guess, not science, and you can change it.</p>
 <h2 id="from-logger-to-potato">From logger to potato</h2>
 <p>The logger has since grown into something closer to the app. Here are four versions of it, side by side.</p>
 <figure>
@@ -57,8 +62,8 @@
 <ul>
 <li><strong>Version 3</strong> has a potato, an emoji for now. Stay in bed on your phone and it starts to sprout, and the app sends a nudge. The logger’s buttons are still there underneath.</li>
 <li><strong>Version 5</strong> counts the time. It shows how long you’ve been in bed on your phone today, your daily average, and a chart of the last seven days. By now there’s also an “I’m not in bed” button, for when it guesses wrong.</li>
-<li><strong>Version 9</strong> adds the other side: your steps, with a daily target, charted against the time in bed.</li>
-<li><strong>Version 12</strong> puts the two next to each other and asks one question: were you more active than rotting? Each minute in bed counts as 50 steps, unless you change it, so the taller bar wins the day. A check mark means you reached your step target. If rotting is ahead today, a light block shows how many steps it would take to catch up.</li>
+<li><strong>Version 9</strong> brings in the steps, with a daily target, charted against the time in bed.</li>
+<li><strong>Version 12</strong> puts the two side by side on the same scale, so the taller bar wins the day. A check mark means you reached your step target. If rotting is ahead today, a light block shows how many steps it would take to catch up.</li>
 </ul>
 <h2 id="privacy">Privacy</h2>
 <p>An app that knows when you’re in bed had better keep it to itself. Recordings stay on the phone, and nothing leaves it unless you share a file yourself.</p>
@@ -72,7 +77,7 @@
 <h2 id="stack">Stack</h2>
 <p>Swift and SwiftUI, with Core Motion for the readings and Core Location to stay awake.</p>
 <h2 id="updates">Updates</h2>
-<p><strong>Dec 31, 2026.</strong> Added the progression from version 3 to version 12.</p>
+<p><strong>Dec 31, 2026.</strong> Added the idea behind the steps, and the progression from version 3 to version 12.</p>
 <p><strong>Dec 25, 2026.</strong> Started this page.</p>
       </article>
       <p class="back"><a href="/projects/">All projects</a></p>
