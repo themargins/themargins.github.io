@@ -27,7 +27,12 @@
     "matched": "Фёдор Михайлович Достоевский, Constance Garrett — The Brothers Karamazov",
     "cover_from": "https://covers.openlibrary.org/b/id/11263774-M.jpg"
   },
-  "David Robson — The Expectation Effect": {},
+  "David Robson — The Expectation Effect": {
+    "year": "2022",
+    "url": "https://openlibrary.org/works/OL47540565W",
+    "art": "",
+    "matched": "David Robson, Kaisa Koskela, Tuuma-kustannus — Ennakko-odotusten vaikutus"
+  },
   "Hermann Hesse — Siddhartha": {
     "year": "1922",
     "url": "https://openlibrary.org/works/OL872932W",

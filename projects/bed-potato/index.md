@@ -3,7 +3,7 @@ title: Bed Potato
 description: An app that notices when you've been lying in bed on your phone, and gently suggests getting up. The potato rots so you don't have to.
 status: ongoing
 started: December 2026
-updated: December 25, 2026
+updated: December 31, 2026
 ---
 
 You know the kind of morning. You wake up, reach for your phone, and some time later you're still there, in the same position, holding the same phone. The internet calls it *bed rot*.
@@ -38,6 +38,17 @@ The logger gets around this by keeping a location session open, which lets it st
 
 That's fine for an experiment on my own phone. Whether it's right for an app other people use is an open question, and one reason the finished thing might end up on Android.
 
+## From logger to potato
+
+The logger has since grown into something closer to the app. Here are four versions of it, side by side.
+
+![Versions 3, 5, 9 and 12. The numbers are made up for the screenshots.](evolution.png)
+
+- **Version 3** has a potato, an emoji for now. Stay in bed on your phone and it starts to sprout, and the app sends a nudge. The logger's buttons are still there underneath.
+- **Version 5** counts the time. It shows how long you've been in bed on your phone today, your daily average, and a chart of the last seven days. By now there's also an "I'm not in bed" button, for when it guesses wrong.
+- **Version 9** adds the other side: your steps, with a daily target, charted against the time in bed.
+- **Version 12** puts the two next to each other and asks one question: were you more active than rotting? Each minute in bed counts as 50 steps, unless you change it, so the taller bar wins the day. A check mark means you reached your step target. If rotting is ahead today, a light block shows how many steps it would take to catch up.
+
 ## Privacy
 
 An app that knows when you're in bed had better keep it to itself. Recordings stay on the phone, and nothing leaves it unless you share a file yourself.
@@ -54,5 +65,7 @@ An app that knows when you're in bed had better keep it to itself. Recordings st
 Swift and SwiftUI, with Core Motion for the readings and Core Location to stay awake.
 
 ## Updates
+
+**Dec 31, 2026.** Added the progression from version 3 to version 12.
 
 **Dec 25, 2026.** Started this page.

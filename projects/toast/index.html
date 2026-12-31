@@ -29,9 +29,44 @@
           <p class="post-meta">Ongoing · Started December 2026 · Updated Dec 25, 2026</p>
         </header>
 
-<p>My Claude plan comes with a weekly limit. Whatever I haven’t used when the week resets is gone. It doesn’t roll over. It’s toast.</p><p><strong>TOAST</strong> stands for <em>Token Optimizer And Scheduler for Tasks</em>. I keep a list of small coding jobs, and when the reset is close and there’s enough left over, it works through the next few.</p><ul><li><strong>What:</strong> two small Python scripts. One reads how much of my plan is used and when it resets. The other keeps the list and runs it.</li><li><strong>Why:</strong> I’ve already paid for the capacity, and there is always a test to write or a docstring missing somewhere.</li><li><strong>How:</strong> it runs my own signed-in Claude Code, on my own repositories, one task at a time.</li></ul><h2 id="how-it-works">How it works</h2><ol type="1"><li>I add a task whenever I think of one: a folder, and a sentence about what to do.</li><li>Near the end of the week I run it. It reads my usage and tells me whether it would run or wait, and why.</li><li>If it would run, it shows me the next tasks, up to five, and asks once.</li><li>Each task gets its own temporary copy of the repository, and its result lands on its own branch. I review it, then keep it or throw it away.</li></ol><pre><code>python3 toastq.py add ~/path/to/repo &quot;Write tests for the parser&quot;
+<p>My Claude plan comes with a weekly limit. Whatever I haven’t used when the week resets is gone. It doesn’t roll over. It’s toast.</p>
+<p><strong>TOAST</strong> stands for <em>Token Optimizer And Scheduler for Tasks</em>. I keep a list of small coding jobs, and when the reset is close and there’s enough left over, it works through the next few.</p>
+<ul>
+<li><strong>What:</strong> two small Python scripts. One reads how much of my plan is used and when it resets. The other keeps the list and runs it.</li>
+<li><strong>Why:</strong> I’ve already paid for the capacity, and there is always a test to write or a docstring missing somewhere.</li>
+<li><strong>How:</strong> it runs my own signed-in Claude Code, on my own repositories, one task at a time.</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<ol type="1">
+<li>I add a task whenever I think of one: a folder, and a sentence about what to do.</li>
+<li>Near the end of the week I run it. It reads my usage and tells me whether it would run or wait, and why.</li>
+<li>If it would run, it shows me the next tasks, up to five, and asks once.</li>
+<li>Each task gets its own temporary copy of the repository, and its result lands on its own branch. I review it, then keep it or throw it away.</li>
+</ol>
+<pre><code>python3 toastq.py add ~/path/to/repo &quot;Write tests for the parser&quot;
 python3 toastq.py        # would anything run right now?
-python3 toastq.py run    # show the next tasks, ask once, then go</code></pre><h3 id="a-reserve-that-shrinks">A reserve that shrinks</h3><p>The hard part isn’t spending what’s left. It’s not spending what I was about to need.</p><p>So TOAST always keeps some back, and how much depends on the clock. Twelve hours before the reset, the earliest it will start, it leaves 20% of the week untouched. At six hours, 10%. At three, 5%. It never goes below 3%. The closer the reset, the less likely I am to miss what it uses.</p><p>There’s a shorter five-hour limit too, and that reserve doesn’t shrink, so I can still sit down and use Claude myself. Usage is read again before every task, not just at the start.</p><h2 id="letting-it-work-without-watching">Letting it work without watching</h2><p>Handing a list to something and walking away takes some trust, so most of the code is about what it can’t do.</p><ul><li><strong>It can’t touch my working folder.</strong> It works in a copy, made from my last commit.</li><li><strong>It can only read and edit files.</strong> No shell, no web.</li><li><strong>It never pushes or merges.</strong> That part stays mine.</li><li><strong>Every task has a cap,</strong> on both time and usage.</li><li><strong>My yes covers only what was on the screen.</strong> If I add a task halfway through, it waits for the next run.</li><li><strong>If it can’t read my usage, the answer is no.</strong> A missing number is never treated as zero.</li></ul><h2 id="where-it-is-now">Where it is now</h2><p>Early. It began under the name Quotient, and one of its first jobs was on itself: writing the docstrings missing from its own code.</p><p>Single tasks have run for real. Runs of several in a row have only been tested against a simulated Claude so far.</p><h2 id="stack-and-links">Stack and links</h2><p>Python 3 and git, with no other libraries, plus <a href="https://code.claude.com/docs">Claude Code</a>. TOAST is a personal project and isn’t affiliated with Anthropic.</p><h2 id="updates">Updates</h2><p><strong>Dec 25, 2026.</strong> Started this page.</p>
+python3 toastq.py run    # show the next tasks, ask once, then go</code></pre>
+<h3 id="a-reserve-that-shrinks">A reserve that shrinks</h3>
+<p>The hard part isn’t spending what’s left. It’s not spending what I was about to need.</p>
+<p>So TOAST always keeps some back, and how much depends on the clock. Twelve hours before the reset, the earliest it will start, it leaves 20% of the week untouched. At six hours, 10%. At three, 5%. It never goes below 3%. The closer the reset, the less likely I am to miss what it uses.</p>
+<p>There’s a shorter five-hour limit too, and that reserve doesn’t shrink, so I can still sit down and use Claude myself. Usage is read again before every task, not just at the start.</p>
+<h2 id="letting-it-work-without-watching">Letting it work without watching</h2>
+<p>Handing a list to something and walking away takes some trust, so most of the code is about what it can’t do.</p>
+<ul>
+<li><strong>It can’t touch my working folder.</strong> It works in a copy, made from my last commit.</li>
+<li><strong>It can only read and edit files.</strong> No shell, no web.</li>
+<li><strong>It never pushes or merges.</strong> That part stays mine.</li>
+<li><strong>Every task has a cap,</strong> on both time and usage.</li>
+<li><strong>My yes covers only what was on the screen.</strong> If I add a task halfway through, it waits for the next run.</li>
+<li><strong>If it can’t read my usage, the answer is no.</strong> A missing number is never treated as zero.</li>
+</ul>
+<h2 id="where-it-is-now">Where it is now</h2>
+<p>Early. It began under the name Quotient, and one of its first jobs was on itself: writing the docstrings missing from its own code.</p>
+<p>Single tasks have run for real. Runs of several in a row have only been tested against a simulated Claude so far.</p>
+<h2 id="stack-and-links">Stack and links</h2>
+<p>Python 3 and git, with no other libraries, plus <a href="https://code.claude.com/docs">Claude Code</a>. TOAST is a personal project and isn’t affiliated with Anthropic.</p>
+<h2 id="updates">Updates</h2>
+<p><strong>Dec 25, 2026.</strong> Started this page.</p>
       </article>
       <p class="back"><a href="/projects/">All projects</a></p>
     </main>
