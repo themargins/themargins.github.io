@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>WeeksBack is coming soon | The Margins</title>
+<meta name="description" content="WeeksBack is an app in development that helps you win back the time your phone takes. Get an email when it is out.">
+<meta property="og:title" content="WeeksBack is coming soon">
+<meta property="og:description" content="WeeksBack is an app in development that helps you win back the time your phone takes. Get an email when it is out.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="weeksback.css"></head><body class="blue">
+<main><div><h1><b id="big">Take it back.</b></h1><p class="lead" id="lead">WeeksBack is the app that helps you do it, one tap a day. It’s in development now.</p></div>
+<form id="f"><label for="fb">Any feedback so far? (optional)</label><textarea id="fb" placeholder="What hit home? What was confusing?"></textarea>
+<button id="go">Tell me when it’s out</button>
+<p class="small">This opens an email to me, ready to send. Nothing opened? Write to <a id="addr"></a>.</p>
+<p class="links"><a href="./">Start again</a> <a href="/projects/weeksback/">About this project</a></p></form></main>
+<script>{
+// Where the emails go. The +weeksback tag makes them easy to filter.
+const EMAIL='hereinthemargins+weeksback@gmail.com';
+const $=i=>document.getElementById(i);let y='';try{y=sessionStorage.getItem('weeksback-years')||''}catch{}
+if(/^[\d.]+ (year|month)s?$/.test(y)){$('big').textContent=y;$('lead').textContent='is worth taking back. WeeksBack is the app that helps you do it, one tap a day. It’s in development now.'}
+$('addr').textContent=EMAIL;$('addr').href='mailto:'+EMAIL;
+$('f').onsubmit=e=>{e.preventDefault();const t=$('fb').value.trim();location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Tell me when WeeksBack is out')+'&body='+encodeURIComponent('Please let me know when the app is out.'+(t?'\n\nMy feedback:\n'+t:''))};
+}</script></body></html>
